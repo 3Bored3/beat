@@ -52,6 +52,22 @@
 
 提交为单行中文摘要（如 "知识库文件上传完成"、"rbac 模块基础功能完成"）。分支命名 `Feat_xxx`；PR 流程：Fork → 功能分支 → 提交 → 创建 PR。
 
+### 产物交付流程：`rongchuang-review-commit-push`
+
+**本项目所有生成产物（代码、文档、脚本等）交付时必须走此流程。用户说 "rongchuang-review-commit-push" 即执行以下三步：**
+
+1. **双审查（两个子智能体并行）**：
+   - `AI-Review-Agent`（general-purpose 子智能体）：由 AI 对产物做独立审查（事实核对、与代码/文档一致性、内部自洽、遗漏项），产出分级审查报告（阻塞/建议/无误）；
+   - `My-Review-Agent`：由用户本人审查——子智能体负责整理并呈现待审内容（产物清单、变更摘要、审查关注点），交由用户逐条确认，以用户答复为准。
+   - 两个子智能体并行派发，结果汇总后把阻塞项修掉再进入下一步。
+2. **审查通过后提交本地 git**：commit 消息**由用户指定**（执行时若用户未随命令给出，先询问）；只提交本次产物相关文件，不带入无关改动。
+3. **push 到 GitHub 远程**：远程名为 `github`（`https://github.com/3Bored3/beat.git`），执行 `git push github <当前分支>`。
+
+**环境注意**：
+- 本机 git 不在 PATH，用完整路径：`D:\1\work\Git\cmd\git.exe`
+- 提交身份已设为本仓库级 `3Bored3 <3Bored3@users.noreply.github.com>`
+- push 可能被 auto mode 安全分类器拦截（"数据外发"），此时停下把命令交给用户手动执行，不得换工具绕过
+
 ### 环境与配置
 
 - 复制 `.env.example` → `.env`；设置经 `BaseSettings` 加载，`core/config.py:get_settings()` 为 `lru_cache` 单例
